@@ -486,6 +486,7 @@
     justify-content:center;
   }
 
+  #boton-fiestas,
   #boton-compartir,
   #boton-descargar{
     min-height:44px;
@@ -501,12 +502,136 @@
     transition:color .2s ease;
   }
 
+  #boton-fiestas:hover,
   #boton-compartir:hover,
   #boton-descargar:hover{color:var(--gold);}
 
   #boton-descargar:disabled{
     opacity:.6;
     cursor:wait;
+  }
+
+  /* === 🎄 Navidad y Año Nuevo === */
+  .fiestas{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:20px;
+    padding-top:clamp(12px,3vw,28px);
+    scroll-margin-top:12px;
+  }
+
+  /* Guirnalda: un tramo de cable con tres luces que se repite a lo ancho */
+  .guirnalda{
+    height:46px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='46'%3E%3Cpath d='M0 5Q66 37 132 5' fill='none' stroke='%23957d6b' stroke-width='1.5'/%3E%3Cg fill-opacity='.22'%3E%3Ccircle cx='22' cy='21' r='11' fill='%23ff4d00'/%3E%3Ccircle cx='66' cy='30' r='11' fill='%23ffd700'/%3E%3Ccircle cx='110' cy='21' r='11' fill='%23ff8c00'/%3E%3C/g%3E%3Cellipse cx='22' cy='21' rx='4.5' ry='6.5' fill='%23ff4d00'/%3E%3Cellipse cx='66' cy='30' rx='4.5' ry='6.5' fill='%23ffd700'/%3E%3Cellipse cx='110' cy='21' rx='4.5' ry='6.5' fill='%23ff8c00'/%3E%3C/svg%3E") repeat-x center top;
+  }
+
+  .fiestas h2{
+    margin:0;
+    text-align:center;
+    font-family:'Cinzel Decorative',serif;
+    font-weight:900;
+    font-size:clamp(1.3rem,5.6vw,2rem);
+    line-height:1.25;
+    color:var(--gold);
+    text-shadow:0 0 14px rgba(255,140,0,.6);
+  }
+
+  .saludos{
+    display:grid;
+    gap:18px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+
+  .saludos li{
+    display:grid;
+    grid-template-columns:52px minmax(0,1fr);
+    gap:14px;
+    align-items:start;
+  }
+
+  .saludos img{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    border:2px solid var(--border);
+  }
+
+  .saludos p{margin:0; line-height:1.45; font-weight:600;}
+  .saludos .quien{font-size:.86rem; color:var(--ember);}
+
+  .panel-anio .panel-interior{
+    height:100%;
+    display:grid;
+    align-content:center;
+    justify-items:center;
+    gap:18px;
+    text-align:center;
+  }
+
+  .panel-anio h3{
+    margin:0;
+    font-size:clamp(1.05rem,4.4vw,1.35rem);
+    font-weight:700;
+  }
+
+  .cuenta{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    width:100%;
+    max-width:440px;
+  }
+
+  .cuenta[hidden]{display:none;}
+  .cuenta b{
+    display:block;
+    font-size:clamp(1.9rem,9.5vw,3.2rem);
+    font-weight:900;
+    line-height:1.1;
+    color:var(--fire);
+    text-shadow:0 0 14px rgba(255,77,0,.55);
+  }
+  .cuenta span{font-size:clamp(.66rem,3.2vw,.82rem); color:var(--muted);}
+
+  .deseo{
+    margin:0;
+    max-width:36ch;
+    font-family:'IM Fell English',serif;
+    font-style:italic;
+    font-size:1.12rem;
+    line-height:1.45;
+  }
+
+  #boton-fuegos{
+    min-height:48px;
+    padding:0 1.4em;
+    font-weight:700;
+    font-size:.95rem;
+    color:var(--dark);
+    background:linear-gradient(135deg,var(--gold),var(--ember));
+    border:0;
+    -webkit-clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+  }
+  #boton-fuegos:hover{filter:brightness(1.12);}
+  #boton-fuegos:focus-visible{outline-color:var(--dark);}
+
+  /* Al lanzarlos con el botón, los fuegos pasan por delante de los paneles */
+  canvas#fuegos-artificiales.al-frente{z-index:4;}
+
+  @media (min-width:960px){
+    .fiestas{
+      grid-column:1 / -1;
+      grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+      column-gap:36px;
+    }
+    .guirnalda,.fiestas h2{grid-column:1 / -1;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    #boton-fuegos{display:none;}
   }
 
   /* === 📸 Modo captura: congela animaciones y muestra todo el texto mientras se genera la imagen === */
@@ -590,10 +715,54 @@
     </section>
 
     <div class="acciones-tarjeta" data-html2canvas-ignore="true">
+      <button id="boton-fiestas" type="button">Navidad y Año Nuevo</button>
       <button id="boton-compartir" type="button">Copiar link</button>
       <button id="boton-descargar" type="button">Descargar imagen</button>
     </div>
   </div>
+
+  <!-- === 🎄 Navidad y Año Nuevo === -->
+  <section id="fiestas" class="fiestas" aria-labelledby="titulo-fiestas" data-html2canvas-ignore="true">
+    <div class="guirnalda" aria-hidden="true"></div>
+    <h2 id="titulo-fiestas">Feliz Navidad y Año Nuevo</h2>
+
+    <div class="panel">
+      <div class="panel-interior">
+        <ul class="saludos">
+          <li>
+            <img src="miniaturas/grito.jpg" alt="" width="52" height="52" loading="lazy">
+            <div><p class="quien">Emilia &amp; Subaru</p><p>¡Feliz Navidad! Si pudiera repetir un solo día, esta vez elegiría este.</p></div>
+          </li>
+          <li>
+            <img src="miniaturas/rem.jpg" alt="" width="52" height="52" loading="lazy">
+            <div><p class="quien">Rem</p><p>Te guardé un lugar junto al fuego. Descansa hoy; el código puede esperar hasta mañana.</p></div>
+          </li>
+          <li>
+            <img src="miniaturas/arana.jpg" alt="" width="52" height="52" loading="lazy">
+            <div><p class="quien">Bestia Araña</p><p>T-tejí un adorno para tu árbol. No es un regalo, ¿eh? Me sobraba hilo.</p></div>
+          </li>
+          <li>
+            <img src="miniaturas/leon.jpg" alt="" width="52" height="52" loading="lazy">
+            <div><p class="quien">Bestia León</p><p>La Reina concede una noche de paz en la sabana. Una sola. Mañana volvemos a rugir.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel panel-anio">
+      <div class="panel-interior">
+        <h3 id="titulo-anio">Falta poco para el Año Nuevo</h3>
+        <div id="cuenta" class="cuenta" role="timer" aria-labelledby="titulo-anio">
+          <div><b id="cuenta-dias">0</b><span>días</span></div>
+          <div><b id="cuenta-horas">00</b><span>horas</span></div>
+          <div><b id="cuenta-minutos">00</b><span>minutos</span></div>
+          <div><b id="cuenta-segundos">00</b><span>segundos</span></div>
+        </div>
+        <p class="deseo">Que cada bestia nueva salga del código a la primera. Y si no, a la tercera.</p>
+        <button id="boton-fuegos" type="button">Lanzar fuegos artificiales</button>
+      </div>
+    </div>
+  </section>
 
   <footer class="sig">🔥 Bestias y Monstruos 🔥</footer>
 </main>
@@ -1374,12 +1543,67 @@
   }
   tickFuegos();
 
+  // === 🎄 Navidad y Año Nuevo: cuenta regresiva con la hora local de quien mira ===
+  const DIAS_CELEBRANDO = 6; // del 1 al 6 de enero se muestra "¡Feliz 20XX!" en vez de la cuenta
+  const seccionFiestas = document.getElementById('fiestas');
+  const cuentaEl = document.getElementById('cuenta');
+  const tituloAnio = document.getElementById('titulo-anio');
+  let estabaContando = false;
+
+  function ponerTexto(el, texto){
+    if(el.textContent !== texto) el.textContent = texto;
+  }
+
+  function actualizarCuenta(){
+    const ahora = new Date();
+    const celebrando = ahora.getMonth() === 0 && ahora.getDate() <= DIAS_CELEBRANDO;
+    cuentaEl.hidden = celebrando;
+    if(celebrando){
+      ponerTexto(tituloAnio, `¡Feliz ${ahora.getFullYear()}, Dragón Primordial!`);
+      if(estabaContando) lanzarFuegosAlFrente(); // justo dieron las doce con la tarjeta abierta
+      estabaContando = false;
+      return;
+    }
+    estabaContando = true;
+    const anio = ahora.getFullYear() + 1;
+    const total = Math.ceil((new Date(anio, 0, 1) - ahora) / 1000);
+    const dos = n => String(n).padStart(2, '0');
+    ponerTexto(tituloAnio, `Para que llegue ${anio} faltan`);
+    ponerTexto(document.getElementById('cuenta-dias'), String(Math.floor(total / 86400)));
+    ponerTexto(document.getElementById('cuenta-horas'), dos(Math.floor(total / 3600) % 24));
+    ponerTexto(document.getElementById('cuenta-minutos'), dos(Math.floor(total / 60) % 60));
+    ponerTexto(document.getElementById('cuenta-segundos'), dos(total % 60));
+  }
+
+  let fuegosAlFrenteTimeout = null;
+  function lanzarFuegosAlFrente(){
+    if(reducidoMovimiento) return;
+    canvasFuegos.classList.add('al-frente');
+    rafagaFuegos(12);
+    clearTimeout(fuegosAlFrenteTimeout);
+    fuegosAlFrenteTimeout = setTimeout(() => canvasFuegos.classList.remove('al-frente'), 6000);
+  }
+
+  function irAFiestas(){
+    seguirTexto = false; // que el karaoke no devuelva la página al guion
+    seccionFiestas.scrollIntoView({ behavior: reducidoMovimiento ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  document.getElementById('boton-fuegos').addEventListener('click', lanzarFuegosAlFrente);
+  document.getElementById('boton-fiestas').addEventListener('click', irAFiestas);
+  actualizarCuenta();
+  setInterval(actualizarCuenta, 1000);
+
+  // Link directo a esta sección: .../#fiestas
+  if(window.location.hash === '#fiestas') window.addEventListener('load', irAFiestas);
+
   // === 🔗 Arranque: si llegaron con un link directo (#rem, #arana, #leon...), empezar en ese mensaje ===
   construirSelector();
   prepararMensaje(indiceDesdeHash(), { reproducirAudio: false });
 
   // Si pegan otro link con #id estando ya en la página, cambia de mensaje
   window.addEventListener('hashchange', () => {
+    if(window.location.hash === '#fiestas'){ irAFiestas(); return; }
     const i = indiceDesdeHash();
     if(i !== indiceMensaje) transicionarA(i);
   });
