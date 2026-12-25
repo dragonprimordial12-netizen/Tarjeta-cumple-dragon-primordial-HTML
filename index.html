@@ -1706,5 +1706,17 @@
   }
   tick();
 </script>
+<!-- 🐉 BOTÓN DE ESQUINA: vuelve a la página principal de Dragón Primordial -->
+<style>
+  #dp-inicio{all:initial;position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:90;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:46px;height:46px;padding:0 14px 0 11px;background:#0a0305;border:2px solid #ff1f3d;box-shadow:0 0 0 2px #000,0 4px 14px rgba(0,0,0,.6);clip-path:none;border-radius:4px;color:#fff;font:700 13px/1 Cinzel,Georgia,serif;letter-spacing:.04em;text-decoration:none;white-space:nowrap;cursor:pointer;opacity:.9;transition:transform .2s,opacity .2s,border-color .2s;-webkit-tap-highlight-color:transparent;}
+  #dp-inicio span{all:unset;font-size:20px;line-height:1;}
+  #dp-inicio:hover,#dp-inicio:focus-visible{opacity:1;transform:translateY(-2px);border-color:#ff7a1a;}
+  #dp-inicio:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+  @media (max-width:700px){#dp-inicio{bottom:calc(92px + env(safe-area-inset-bottom,0px));width:46px;padding:0;justify-content:center;font-size:0;gap:0;}}
+  @media (prefers-reduced-motion:reduce){#dp-inicio{transition:none;}}
+  @media print{#dp-inicio{display:none;}}
+  @media (min-width:701px){#dp-inicio{top:14px;bottom:auto;}}
+</style>
+<a id="dp-inicio" href="https://dragonprimordial12-netizen.github.io/DR/" target="_blank" rel="noopener" aria-label="Ir a la página principal de Dragón Primordial" title="Dragón Primordial"><span aria-hidden="true">🐉</span>Dragón Primordial</a>
 </body>
 </html>
